@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auralius Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">Auralius</a>
+  <nav id="nav" class="nav-links"></nav>
+  <div class="nav-right">
+    <button id="theme" class="icon-btn" title="Toggle theme">◐</button>
+    {% if user %}
+      <span class="who">{{ user.name }}</span>
+      <a class="btn ghost" href="/logout">Log out</a>
+    {% else %}
+      <a class="btn gold" href="{{ login }}">Login with Discord</a>
+    {% endif %}
+  </div>
+</header>
+
+<main id="app">
+  {% if not user %}
+    <section class="hero">
+      <h1>Configure Auralius for your server.</h1>
+      <p>Login with Discord, pick a server you administer, and set up leveling, LOA, tickets, welcome cards, logs and more from one place.</p>
+      <a class="btn gold big" href="{{ login }}">Login with Discord</a>
+      <div class="links">
+        <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Service</a> · <a href="#commands">Commands</a>
+      </div>
+    </section>
+  {% else %}
+    <section id="server-picker" class="hidden"><h2>Pick a server</h2><div id="servers" class="server-grid"></div></section>
+    <section id="content" class="hidden"></section>
+  {% endif %}
+</main>
+
+<footer>Auralius Dashboard · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#commands">Commands</a></footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
