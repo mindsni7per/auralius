@@ -1,0 +1,95 @@
+{
+  "Levels": [
+    ["rank [member]", "Shows the level, XP and place of you or someone else. Also works as level."],
+    ["levels top [page]", "Shows the leaderboard, ten members per page."],
+    ["levels rewards", "Lists the levels that give a role."],
+    ["levels settings", "Staff only. Shows every level setting in this server."],
+    ["levels enable / disable", "Staff only. Turns XP on or off for the whole server."],
+    ["levels xp <minimum> <maximum>", "Staff only. XP per message, picked at random between the two numbers."],
+    ["levels cooldown <seconds>", "Staff only. How long between messages that give XP."],
+    ["levels multiplier <amount>", "Staff only. Scales all XP. 2 is double, 0.5 is half."],
+    ["levels channel [channel]", "Staff only. Sends level-up messages to one channel."],
+    ["levels message [text] / off", "Staff only. Sets the level-up text. Placeholders: {user} {mention} {level} {server} {xp}."],
+    ["levels reward <level> <role>", "Staff only. Reaching that level gives the role."],
+    ["levels unreward <level>", "Staff only. Removes the role for that level."],
+    ["levels stack on / off", "Staff only. On keeps every reward role. Off keeps only the highest."],
+    ["levels ignorechannel <channel>", "Staff only. Turns XP off in a channel. Use it again to turn it back on."],
+    ["levels ignorerole <role>", "Staff only. Members with the role get no XP. Use it again to turn it back on."],
+    ["levels ignored", "Lists the channels and roles that give no XP."],
+    ["levels bonus <role> <multiplier>", "Staff only. Members with the role get more XP. Use 1 to remove it."],
+    ["levels voice on / off", "Staff only. Gives XP for time in voice with at least two people."],
+    ["levels voicexp <minimum> <maximum>", "Staff only. XP for each minute in voice."],
+    ["levels set <member> <level>", "Staff only. Sets a member to the start of a level."],
+    ["levels setxp <member> <xp>", "Staff only. Sets a member's total XP."],
+    ["levels givexp <member> <xp> / takexp", "Staff only. Adds or takes XP from a member."],
+    ["levels reset <member>", "Staff only. Clears one member's XP."],
+    ["levels resetall confirm", "Server owner only. Clears everyone's XP."]
+  ],
+  "Moderation": [
+    ["ban <user> [reason] [delete_days] [dm]", "Bans a member and logs a case."],
+    ["kick <member> [reason] [dm]", "Kicks a member and logs a case."],
+    ["mute <member> <duration> [reason] [dm]", "Times out a member for up to 28 days."],
+    ["unmute <member> [reason] [dm]", "Removes a timeout."],
+    ["unban <user> [reason] [dm]", "Unbans a user."],
+    ["warn <member> <reason> [dm]", "Adds a warning with a case number."]
+  ],
+  "Vouches": [
+    ["vouch add <member> <reason> [item]", "Vouches for a member."],
+    ["vouch profile [member]", "Shows received and given vouches and rank."],
+    ["vouch top", "Top vouched members."],
+    ["vouch remove <id>", "Staff only. Removes a vouch by ID."],
+    ["vouch setup [channel] [cooldown_hours] [style] ...", "Staff only. Configures where vouches post and the card style."],
+    ["vouch reward add <vouches> <role> / remove / list", "Staff only. Role rewards at vouch thresholds."]
+  ],
+  "Messages": [
+    ["messages stats [user]", "Shows message counts for a member."],
+    ["messages top [period]", "Most active members for day, week, month or all."],
+    ["messages setup [enabled] [minchars] [cooldown] [skipspam] [skipemoji]", "Staff only. Configures message counting."],
+    ["messages ignore <channel> / unignore", "Staff only. Toggles counting in a channel."],
+    ["messages add <user> <amount>", "Staff only. Adds to a member's count."],
+    ["messages reset <user> / resetall confirm", "Staff only. Resets message counts."]
+  ],
+  "Proofs": [
+    ["proof post <customer> <item> <method> ...", "Posts a payment proof card."],
+    ["proof stats [user]", "How many proofs a member has."],
+    ["proof setup <channel>", "Staff only. Where proofs post."],
+    ["proof allow add|remove <role>", "Staff only. Which roles can post proofs."],
+    ["proof remove <id>", "Staff only. Removes a proof."]
+  ],
+  "Tickets": [
+    ["panel create <name>", "Staff only. Creates a ticket panel."],
+    ["panel addoption <name> <label> [answer]", "Staff only. Adds a category."],
+    ["panel design <name> ...", "Staff only. Title, color, image, footer, description."],
+    ["panel info <name> ...", "Staff only. Hours and info lines."],
+    ["panel post <name> [channel]", "Staff only. Posts the panel."],
+    ["panel copyblock <name> <option_number> [enabled] [title]", "Staff only. Adds a copy block to a category."],
+    ["panel list / delete", "Lists or removes panels."],
+    ["ticket add|remove|rename|claim|close|card", "Manage the ticket you're in."],
+    ["ticketconfig logchannel <channel>", "Staff only. Where closed ticket transcripts go."]
+  ],
+  "Giveaways": [
+    ["giveaway create <prize> <duration> [winners] ...", "Starts a giveaway."],
+    ["giveaway end|cancel|delete|reroll|list|entries|host|color|image|edit ...", "Manage giveaways."],
+    ["giveaway defaults ...", "Staff only. Default requirements."],
+    ["giveaway template save|use|list|delete", "Reusable templates."],
+    ["giveaway blacklist add|remove|list", "Staff only. Users who can't enter."],
+    ["giveaway hostrole add|remove <role>", "Staff only. Roles that can host."]
+  ],
+  "Wheel": [
+    ["wheel create|end|cancel|delete|reroll|list|entries|host|color|image|edit|defaults|template|blacklist|hostrole", "Same commands as giveaway, for wheel-style spins."]
+  ],
+  "Roles": [
+    ["role <user> <role> [reason]", "Toggles a role on a member."],
+    ["role all add|remove <role> [with_role]", "Staff only. Bulk add or remove a role."],
+    ["role info <role>", "Lists members with a role."],
+    ["temprole give <member> <role> [duration] [reason]", "Staff only. Temporary role."],
+    ["temprole remove|extend|list|setup", "Manage temporary roles."]
+  ],
+  "Community": [
+    ["invites check [user] / info <user> / top", "Invite tracking."],
+    ["joinping add|list|dm|dmadd|dmremove|dmstatus|dmtest", "New-member pings and welcome DMs."],
+    ["ghostping add|list", "Staff only. Recurring ghost pings."],
+    ["sticky set <channel> <animated> <text>", "Staff only. Re-posted sticky message."],
+    ["stats [role] [track]", "Server stats card, optionally tracked."]
+  ]
+}
