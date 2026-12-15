@@ -14,6 +14,40 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 
+def _load_dotenv(path):
+    """Load KEY=VALUE lines from a .env file into os.environ. Real environment variables win."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except FileNotFoundError:
+        return
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):]
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        os.environ.setdefault(key, value)
+
+
+_load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+
+REQUIRED_ENV = [
+    "DISCORD_BOT_TOKEN", "DISCORD_CLIENT_ID", "DISCORD_CLIENT_SECRET",
+    "OAUTH_REDIRECT_URI", "SESSION_SECRET", "BRIDGE_TOKEN",
+]
+_missing = [name for name in REQUIRED_ENV if not os.environ.get(name)]
+if _missing:
+    raise SystemExit(
+        "Dashboard cannot start. Missing environment variables: "
+        + ", ".join(_missing)
+        + ". Set them in the server's startup/environment settings and restart."
+    )
+
 BOT_TOKEN = os.environ["DISCORD_BOT_TOKEN"]
 CLIENT_ID = os.environ["DISCORD_CLIENT_ID"]
 CLIENT_SECRET = os.environ["DISCORD_CLIENT_SECRET"]
@@ -73,7 +107,31 @@ def _admin_guilds(request, guilds):
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
     user = request.session.get("user")
-    return t.TemplateResponse("index.html", {"request": request, "user": user, "login": OAUTH})
+    return t.TemplateResponse(request, "index.html", {"user": user, "login": OAUTH})
+
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def _page(request, name, **extra):
+    return t.TemplateResponse(request, name, {"user": request.session.get("user"), "login": OAUTH, **extra})
+
+
+@app.get("/commands", response_class=HTMLResponse)
+async def commands_page(request: Request):
+    with open(os.path.join(BASE_DIR, "static", "commands.json"), encoding="utf-8") as f:
+        cats = json.load(f)
+    return _page(request, "commands.html", active="commands", cats=cats)
+
+
+@app.get("/privacy", response_class=HTMLResponse)
+async def privacy_page(request: Request):
+    return _page(request, "privacy.html", active="privacy")
+
+
+@app.get("/terms", response_class=HTMLResponse)
+async def terms_page(request: Request):
+    return _page(request, "terms.html", active="terms")
 
 
 @app.get("/login")
@@ -116,6 +174,21 @@ async def api_servers(request: Request):
     return list(_admin_guilds(request, bot_guilds).values())
 
 
+@app.get("/api/guilds/{gid}/audit")
+async def api_audit(request: Request, gid: str):
+    _me(request)
+    return await _get(f"/audit/{gid}")
+
+
+@app.get("/api/guilds/{gid}/export")
+async def api_export(request: Request, gid: str):
+    _me(request)
+    levels = await _get(f"/guilds/{gid}/data/levels")
+    return StreamingResponse(iter([json.dumps(levels, indent=2).encode()]),
+                             media_type="application/json",
+                             headers={"Content-Disposition": f'attachment; filename="{gid}-levels.json"'})
+
+
 @app.get("/api/guilds/{gid}/{section}")
 async def api_get(request: Request, gid: str, section: str):
     _me(request)
@@ -156,24 +229,9 @@ async def api_apply(request: Request, gid: str, uid: str):
     return await _post(f"/guilds/{gid}/apply_rewards/{uid}", {}, me["id"])
 
 
-@app.get("/api/guilds/{gid}/audit")
-async def api_audit(request: Request, gid: str):
-    _me(request)
-    return await _get(f"/audit/{gid}")
-
-
 @app.get("/api/health")
 async def api_health():
     try:
         return await _get("/health")
     except Exception:
         return {"ok": False, "user": None, "guilds": 0}
-
-
-@app.get("/api/guilds/{gid}/export")
-async def api_export(request: Request, gid: str):
-    _me(request)
-    levels = await _get(f"/guilds/{gid}/data/levels")
-    return StreamingResponse(iter([json.dumps(levels, indent=2).encode()]),
-                             media_type="application/json",
-                             headers={"Content-Disposition": f'attachment; filename="{gid}-levels.json"'})

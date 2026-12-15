@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Auralius{% endblock %} · Auralius</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">Auralius</a>
+  <nav class="nav-links">
+    <a href="/commands" class="{% if active == 'commands' %}active{% endif %}">Commands</a>
+    <a href="/privacy" class="{% if active == 'privacy' %}active{% endif %}">Privacy</a>
+    <a href="/terms" class="{% if active == 'terms' %}active{% endif %}">Terms</a>
+  </nav>
+  <div class="nav-right">
+    <button id="theme" class="icon-btn" title="Toggle theme">◐</button>
+    {% if user %}
+      <span class="who">{{ user.name }}</span>
+      <a class="btn ghost" href="/">Dashboard</a>
+      <a class="btn ghost" href="/logout">Log out</a>
+    {% else %}
+      <a class="btn gold" href="{{ login }}">Login with Discord</a>
+    {% endif %}
+  </div>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer>Auralius · <a href="/commands">Commands</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

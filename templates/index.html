@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Auralius Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <header class="nav">
   <a class="brand" href="/">Auralius</a>
-  <nav id="nav" class="nav-links"></nav>
+  <nav id="nav" class="nav-links">{% if not user %}<a href="/commands">Commands</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>{% endif %}</nav>
   <div class="nav-right">
     <button id="theme" class="icon-btn" title="Toggle theme">◐</button>
     {% if user %}
@@ -26,11 +26,12 @@
 <main id="app">
   {% if not user %}
     <section class="hero">
+      <img class="hero-logo" src="/static/logo.png" alt="Auralius logo">
       <h1>Configure Auralius for your server.</h1>
       <p>Login with Discord, pick a server you administer, and set up leveling, LOA, tickets, welcome cards, logs and more from one place.</p>
       <a class="btn gold big" href="{{ login }}">Login with Discord</a>
       <div class="links">
-        <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Service</a> · <a href="#commands">Commands</a>
+        <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/commands">Commands</a>
       </div>
     </section>
   {% else %}
@@ -39,7 +40,7 @@
   {% endif %}
 </main>
 
-<footer>Auralius Dashboard · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#commands">Commands</a></footer>
+<footer>Auralius Dashboard · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/commands">Commands</a></footer>
 
 <script src="/static/app.js"></script>
 </body>
