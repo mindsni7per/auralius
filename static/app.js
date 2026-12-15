@@ -29,12 +29,22 @@ function renderNav(gid) {
 }
 
 async function loadServers() {
-  const list = await api("/api/servers");
-  $("#servers").innerHTML = list.length
-    ? list.map(g => `<a class="server" href="#overview?server=${g.id}">
-        ${g.icon?`<img src="${g.icon}">`:`<div class="server-fallback">${g.name[0]}</div>`}
-        <span>${g.name}</span></a>`).join("")
-    : "<p>No servers where you have Administrator and where the bot is present.</p>";
+  const target = $("#servers");
+  if (!target) return;
+  try {
+    const list = await api("/api/servers");
+    target.innerHTML = list.length
+      ? list.map(g => `<a class="server" href="#overview?server=${g.id}">
+          ${g.icon?`<img src="${g.icon}">`:`<div class="server-fallback">${g.name[0]}</div>`}
+          <span>${g.name}</span></a>`).join("")
+      : "<p>No servers where you have Administrator and where the bot is present.</p>";
+  } catch (error) {
+    target.innerHTML = `
+    <p>Failed to load servers.</p>
+    <button onclick="location.reload()">Retry</button>
+  `;
+    console.error("Failed to load servers:", error);
+  }
 }
 
 async function loadGuild(gid) {
@@ -267,6 +277,7 @@ const PAGES = {
 };
 
 async function route() {
+  if (!$("#server-picker") || !$("#content")) return;
   const hash = location.hash.replace(/^#/, "") || "overview";
   const [sec, qs] = hash.split("?");
   const gid = new URLSearchParams(qs||"").get("server");
@@ -371,6 +382,20 @@ function wire(sec) {
   }
 }
 
-loadServers();
-window.addEventListener("hashchange", route);
-route();
+if ($("#server-picker") && $("#content")) {
+  loadServers().catch(console.error);
+
+  window.addEventListener("hashchange", () => {
+    try {
+      route();
+    } catch (error) {
+      console.error("Route error:", error);
+    }
+  });
+
+  try {
+    route();
+  } catch (error) {
+    console.error("Startup route error:", error);
+  }
+}
