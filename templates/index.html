@@ -11,7 +11,7 @@
 <body>
 <header class="nav">
   <a class="brand" href="/">Auralius</a>
-  <nav id="nav" class="nav-links"></nav>
+  <nav id="nav" class="nav-links">{% if not user %}<a href="/commands">Commands</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>{% endif %}</nav>
   <div class="nav-right">
     <button id="theme" class="icon-btn" title="Toggle theme">◐</button>
     {% if user %}
@@ -31,7 +31,7 @@
       <p>Login with Discord, pick a server you administer, and set up leveling, LOA, tickets, welcome cards, logs and more from one place.</p>
       <a class="btn gold big" href="{{ login }}">Login with Discord</a>
       <div class="links">
-        <a href="#privacy">Privacy Policy</a> · <a href="#terms">Terms of Service</a> · <a href="#commands">Commands</a>
+        <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/commands">Commands</a>
       </div>
     </section>
   {% else %}
@@ -40,7 +40,7 @@
   {% endif %}
 </main>
 
-<footer>Auralius Dashboard · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#commands">Commands</a></footer>
+<footer>Auralius Dashboard · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/commands">Commands</a></footer>
 
 <script src="/static/app.js"></script>
 </body>

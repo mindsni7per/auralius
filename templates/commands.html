@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Commands{% endblock %}
+{% block content %}
+<h2>Commands</h2>
+<p class="muted">Everything Auralius can do, grouped by category.</p>
+{% for cat, items in cats.items() %}
+<h3>{{ cat }}</h3>
+<table class="tbl">
+  {% for cmd, desc in items %}
+  <tr><td><code>{{ cmd }}</code></td><td>{{ desc }}</td></tr>
+  {% endfor %}
+</table>
+{% endfor %}
+{% endblock %}

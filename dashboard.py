@@ -110,6 +110,30 @@ async def home(request: Request):
     return t.TemplateResponse(request, "index.html", {"user": user, "login": OAUTH})
 
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+def _page(request, name, **extra):
+    return t.TemplateResponse(request, name, {"user": request.session.get("user"), "login": OAUTH, **extra})
+
+
+@app.get("/commands", response_class=HTMLResponse)
+async def commands_page(request: Request):
+    with open(os.path.join(BASE_DIR, "static", "commands.json"), encoding="utf-8") as f:
+        cats = json.load(f)
+    return _page(request, "commands.html", active="commands", cats=cats)
+
+
+@app.get("/privacy", response_class=HTMLResponse)
+async def privacy_page(request: Request):
+    return _page(request, "privacy.html", active="privacy")
+
+
+@app.get("/terms", response_class=HTMLResponse)
+async def terms_page(request: Request):
+    return _page(request, "terms.html", active="terms")
+
+
 @app.get("/login")
 async def login():
     return RedirectResponse(OAUTH)
